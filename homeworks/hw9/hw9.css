@@ -1,0 +1,40 @@
+/* Homework 09 — paired with the existing Statistics site */
+.hw9-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hw9-concept,.hw9-model{border:1px solid #d5e5f7;background:#f1f7ff;border-radius:12px;padding:22px;min-width:0}
+.hw9-concept h3{margin:4px 0 12px!important;color:#163152}.hw9-concept p{line-height:1.75;font-size:.94rem}
+.hw9-overline{display:block;color:#2563eb;letter-spacing:.065em;font-size:.76rem;font-weight:800;margin-bottom:8px}
+.hw9-formula{margin:13px 0;padding:13px 14px;text-align:center;background:#e8f2ff;color:#19375b;border:1px solid #cbdbf4;border-radius:9px;font:700 clamp(.87rem,1.8vw,1.02rem)/1.8 Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+.hw9-large-formula{font-size:clamp(1.05rem,2.1vw,1.3rem)}
+.hw9-proof-note,.hw9-note,.hw9-result-note{line-height:1.75;border-left:4px solid #2563eb;border-radius:8px;background:#edf5ff;color:#28476b!important;padding:15px 17px;margin:17px 0 0!important}
+.hw9-result-note{border-color:#059669;background:#ecfdf5;color:#145c49!important}
+.hw9-form{display:grid;gap:15px}.hw9-form label{display:grid;gap:8px;color:#213b59;font-size:.91rem;font-weight:750}
+.hw9-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hw9-input{width:100%;min-width:0;border-radius:10px;padding:12px 14px;border:1px solid #b9cee4;background:#fcfdff;color:#172640;font:inherit}
+.hw9-input:focus-visible,.hw9-button:focus-visible{outline:3px solid #74d7eb;outline-offset:2px}
+.hw9-editor{font-family:Consolas,"Courier New",monospace;min-height:180px;resize:vertical;line-height:1.65}
+.hw9-small{font-size:.87rem;color:#64748b!important;line-height:1.8}
+.hw9-actions{display:flex;flex-wrap:wrap;gap:10px}.hw9-button{cursor:pointer;border:none;background:#2563eb;color:#fff;padding:13px 21px;border-radius:10px;font:inherit;font-weight:750;transition:background .2s,transform .2s}
+.hw9-button:hover{background:#1d4ed8;transform:translateY(-1px)}.hw9-secondary{background:#e4edfc;color:#1d4ed8}.hw9-secondary:hover{background:#d6e5fc}
+.hw9-status{min-height:1.3em;font-size:.9rem;font-weight:700;color:#08734d!important;margin:0!important}.hw9-error{color:#b91c1c!important}
+.hw9-plot{border:1px solid #d9e5f3;border-radius:12px;padding:15px;background:#fcfdff;margin:17px 0;overflow:hidden}
+.hw9-plot svg{display:block;width:100%;height:auto}.hw9-plot svg text{font:12px "Segoe UI",Arial,sans-serif;fill:#526982}.hw9-plot svg .hw9-gridline{stroke:#dbe5f1;stroke-width:1}.hw9-plot svg .hw9-axis{stroke:#8293aa;stroke-width:1.5}
+.hw9-plot svg .hw9-svg-line{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:hw9-line 1.15s ease forwards}.hw9-plot svg .hw9-svg-line.hw9-delayed{animation-delay:.15s}
+.hw9-plot svg .hw9-hist-bar{transform-box:fill-box;transform-origin:center bottom;animation:hw9-grow .65s ease both}
+.hw9-plot svg .hw9-point{transform-box:fill-box;transform-origin:center;animation:hw9-point .5s both}
+.hw9-chart-caption{font-size:.89rem;font-weight:700;margin:26px 0 0!important;color:#314b70!important}
+.hw9-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.hw9-stat-grid>div{background:#f1f7ff;border:1px solid #d8e6f5;padding:16px;border-radius:11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.hw9-stat-grid span{color:#64748b;font-size:.76rem;font-weight:750}.hw9-stat-grid strong{font-size:clamp(1rem,2vw,1.5rem);color:#2052aa;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hw9-gap{margin-top:22px}.hw9-spaced{margin-top:26px!important}
+.hw9-equation-grid{display:grid;gap:8px;background:#eef5ff;padding:21px;border-radius:12px;border:1px solid #cfe0f8;font:700 clamp(.82rem,1.6vw,1rem)/1.6 Consolas,monospace;color:#1d3e60;overflow-x:auto}
+.hw9-model p{font-size:.88rem}.hw9-model .hw9-formula{font-size:.94rem;overflow-wrap:anywhere}
+.hw9-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:#536783;font-weight:700;margin-top:22px}.hw9-legend span{display:inline-flex;align-items:center;gap:7px}.hw9-dot{display:inline-block;width:12px;height:12px;border-radius:4px}.hw9-dot-pts{background:#2563eb}.hw9-dot-linear{background:#ea8b18}.hw9-dot-quad{background:#059669}
+.hw9-table-wrap{overflow:auto;max-width:100%}.hw9-table{border-collapse:collapse;min-width:570px;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}.hw9-table th,.hw9-table td{padding:10px 12px;border-bottom:1px solid #dce5f0;text-align:right}.hw9-table th{color:#17385d;background:#e8f1ff}.hw9-table tr:nth-child(even) td{background:#f8fbff}
+[hidden]{display:none!important}
+@keyframes hw9-line{to{stroke-dashoffset:0}}
+@keyframes hw9-grow{from{transform:scaleY(.04);opacity:.2}to{transform:scaleY(1);opacity:1}}
+@keyframes hw9-point{from{opacity:0;transform:scale(.05)}to{opacity:1;transform:scale(1)}}
+@media(max-width:980px){.hw9-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hw9-grid-two{grid-template-columns:1fr}.hw9-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.assignment-panel{padding:22px}}
+@media(max-width:510px){.hw9-input-grid,.hw9-stat-grid{grid-template-columns:1fr}.hw9-button{width:100%}.hw9-formula{padding:12px 8px}}
+@media(prefers-reduced-motion:reduce){.hw9-button{transition:none}.hw9-plot svg .hw9-svg-line,.hw9-plot svg .hw9-hist-bar,.hw9-plot svg .hw9-point{animation:none;stroke-dashoffset:0}}

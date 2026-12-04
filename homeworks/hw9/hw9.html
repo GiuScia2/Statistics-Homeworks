@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive simulations of a Poisson process and quadratic least-squares regression, including proofs, empirical distributions, and R-squared comparisons.">
+  <title>Homework 9 | Poisson Process &amp; Quadratic Regression</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/homework.css">
+  <link rel="stylesheet" href="hw9.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container nav-content"><a class="nav-logo" href="../../index.html"><span class="logo-icon">S.</span><span>Statistics</span></a><div class="nav-links"><a href="../../index.html">Home</a><a href="../../index.html#homeworks">Homeworks</a></div></div></nav>
+  <header class="assignment-header"><div class="container"><a href="../../index.html#homeworks" class="back-link">&larr; Back to Homeworks</a><span class="assignment-label">HOMEWORK 09 · STOCHASTIC PROCESSES &amp; REGRESSION</span><h1>Poisson Arrivals &amp; Quadratic Regression</h1><p class="assignment-subtitle">Exponential Waiting Times · Erlang Arrivals · Least Squares · R² vs Pearson r²</p><p class="assignment-description">Simulate a Poisson counting process and compare empirical waiting-time distributions with theory. Then fit a parabola to bivariate data and investigate when its coefficient of determination matches squared Pearson correlation.</p></div></header>
+  <main class="assignment-main"><div class="container">
+
+    <section class="assignment-section" id="overview"><div class="section-heading"><span class="section-label">01 / THE TWO EXPERIMENTS</span><h2>One Process, Two Statistical Questions</h2><p>Both exercises use simulation and mathematical reasoning to connect data with theoretical models.</p></div><div class="assignment-panel"><div class="hw9-grid-two">
+      <article class="hw9-concept"><span class="hw9-overline">EXERCISE 1 · PROBABILITY</span><h3>When do random events occur?</h3><p>For a homogeneous Poisson process, each interarrival time is exponential. The time of the <em>k</em>-th event has an Erlang (Gamma) distribution. We compare these predictions with repeated simulations.</p><div class="hw9-formula">Wᵢ ~ Exp(λ) &nbsp; · &nbsp; Tₖ ~ Erlang(k, λ)</div></article>
+      <article class="hw9-concept"><span class="hw9-overline">EXERCISE 2 · STATISTICS</span><h3>Can a parabola explain nonlinear data?</h3><p>Fit <strong>y = a + bx + cx²</strong> by least squares. Compare the quadratic fit with the straight-line fit and with Pearson's <em>r</em>.</p><div class="hw9-formula">R²<sub>quadratic</sub> ≥ R²<sub>linear</sub> = r²</div></article>
+    </div><p class="hw9-note">The simulations run entirely in your browser. Results are displayed only when you start an experiment. All provided datasets are synthetic teaching examples.</p></div></section>
+
+    <section class="assignment-section" id="poisson-theory"><div class="section-heading"><span class="section-label">02 / EXERCISE 1 · THEORY &amp; PROOFS</span><h2>Why Exponential and Erlang?</h2><p>A homogeneous Poisson process N(t) counts events occurring up to time t. It has independent, stationary increments and N(t) follows a Poisson distribution with parameter λt.</p></div><div class="assignment-panel">
+      <div class="hw9-grid-two">
+        <div><h3>Interarrival time W</h3><p>Let W₁ = T₁ be the waiting time until the first event. The event W₁ &gt; t means no event occurred during [0,t]. Therefore:</p><div class="hw9-formula">P(W₁ &gt; t) = P(N(t) = 0) = e<sup>−λt</sup></div><div class="hw9-formula">F<sub>W</sub>(t) = 1 − e<sup>−λt</sup>; &nbsp; f<sub>W</sub>(t) = λe<sup>−λt</sup></div><p>Stationary independent increments give the same conditional waiting-time law after each arrival. Successive gaps are i.i.d. Exp(λ), with mean 1/λ and variance 1/λ².</p></div>
+        <div><h3>k-th arrival time T<sub>k</sub></h3><p>The k-th event occurs by time t if and only if at least k events occurred before t:</p><div class="hw9-formula">P(Tₖ ≤ t) = P(N(t) ≥ k)</div><div class="hw9-formula">F<sub>Tₖ</sub>(t) = 1 − e<sup>−λt</sup> Σ<sub>j=0</sub><sup>k−1</sup>(λt)<sup>j</sup>/j!</div><p>Differentiating yields the <strong>Erlang(k, λ)</strong> density:</p><div class="hw9-formula">f<sub>Tₖ</sub>(t) = λ<sup>k</sup>t<sup>k−1</sup>e<sup>−λt</sup>/(k−1)!</div><p>Equivalently, T<sub>k</sub> = W₁ + ⋯ + W<sub>k</sub>, so E[T<sub>k</sub>] = k/λ and Var(T<sub>k</sub>) = k/λ².</p></div>
+      </div>
+      <div class="hw9-proof-note"><strong>Important distinction:</strong> interarrival times W₁, W₂, … are identically distributed and independent, but the arrival epochs T₁, T₂, … are <strong>not</strong> identically distributed or independent. To estimate the distribution of T<sub>k</sub>, we collect the k-th arrival from <em>many independent runs</em>, never pool different arrival indices into a single histogram.</div>
+    </div></section>
+
+    <section class="assignment-section" id="poisson-simulation"><div class="section-heading"><span class="section-label">03 / EXERCISE 1 · INTERACTIVE SIMULATION</span><h2>Generate a Poisson Process</h2><p>Choose λ, an observation horizon and the arrival index k. Independent runs provide empirical distributions; a separate trajectory illustrates the counting process.</p></div><div class="assignment-panel">
+      <form id="hw9-poisson-form" class="hw9-form">
+        <div class="hw9-input-grid">
+          <label>Rate λ (events per unit time)<input id="hw9-rate" type="number" class="hw9-input" min="0.1" max="15" step="0.1" value="1.5" required></label>
+          <label>Observation horizon T<input id="hw9-horizon" type="number" class="hw9-input" min="2" max="150" step="1" value="15" required></label>
+          <label>Independent runs M<input id="hw9-runs" type="number" class="hw9-input" min="100" max="6000" step="100" value="1500" required></label>
+          <label>Arrival index k<input id="hw9-order" type="number" class="hw9-input" min="1" max="12" step="1" value="4" required></label>
+          <label>Random seed<input id="hw9-seed" type="number" class="hw9-input" min="0" max="4294967295" step="1" value="2026" required></label>
+        </div>
+        <div class="hw9-actions"><button class="hw9-button" type="submit">Run Poisson Simulation</button></div><p id="hw9-poisson-status" class="hw9-status" role="status" aria-live="polite"></p>
+      </form>
+    </div></section>
+
+    <div id="hw9-poisson-results" hidden>
+      <section class="assignment-section" id="poisson-results"><div class="section-heading"><span class="section-label">04 / EXERCISE 1 · RESULTS</span><h2>Empirical vs Theoretical Distributions</h2><p>Simulation-based estimates should approach their theoretical counterparts as M increases. Small differences are expected due to finite-sample variation.</p></div><div class="assignment-panel">
+        <h3>A Sample Counting Trajectory</h3><p>The blue step function increases by one at every event; the dashed curve shows E[N(t)] = λt. A single random trajectory need not follow its expectation closely.</p><div class="hw9-plot" id="hw9-timeline" role="img" aria-label="Poisson counting process trajectory with theoretical mean"></div>
+        <div class="hw9-stat-grid" id="hw9-count-stats"></div>
+      </div>
+      <div class="assignment-panel hw9-gap"><h3>Interarrival Times W ~ Exponential(λ)</h3><div class="hw9-stat-grid" id="hw9-gap-stats"></div><p>The histogram estimates the probability density of the waiting times. The orange curve is λe<sup>−λt</sup>.</p><div class="hw9-plot" id="hw9-gap-hist" role="img" aria-label="Interarrival time empirical histogram and theoretical exponential density"></div><p class="hw9-chart-caption">Empirical cumulative distribution function (ECDF) versus F(t) = 1 − e<sup>−λt</sup></p><div class="hw9-plot" id="hw9-gap-cdf" role="img" aria-label="Interarrival time empirical and theoretical cumulative distributions"></div></div>
+      <div class="assignment-panel hw9-gap"><h3>Arrival Epoch T<sub>k</sub> ~ Erlang(k, λ)</h3><div class="hw9-stat-grid" id="hw9-arrival-stats"></div><p>Each independent run contributes <strong>one k-th arrival time</strong>. The orange curve uses the Erlang density with the chosen k and λ.</p><div class="hw9-plot" id="hw9-arrival-hist" role="img" aria-label="kth arrival time empirical histogram and theoretical Erlang density"></div><p class="hw9-chart-caption">Empirical cumulative distribution function versus the Erlang cumulative distribution</p><div class="hw9-plot" id="hw9-arrival-cdf" role="img" aria-label="kth arrival empirical and theoretical cumulative distributions"></div><p id="hw9-poisson-comment" class="hw9-result-note"></p></div>
+      </section>
+    </div>
+
+    <section class="assignment-section" id="quadratic-theory"><div class="section-heading"><span class="section-label">05 / EXERCISE 2 · THEORY &amp; DERIVATION</span><h2>Least Squares with a Parabola</h2><p>Quadratic regression fits a curved function, but remains <strong>linear in its unknown coefficients</strong> a, b and c.</p></div><div class="assignment-panel">
+      <div class="hw9-formula hw9-large-formula">ŷᵢ = a + bxᵢ + cxᵢ²</div>
+      <p>Choose a, b and c to minimize the sum of squared vertical errors:</p><div class="hw9-formula">SSE(a,b,c) = Σ[yᵢ − (a + bxᵢ + cxᵢ²)]²</div>
+      <p>Setting all three partial derivatives to zero gives the normal equations:</p>
+      <div class="hw9-equation-grid"><div>na + bΣx + cΣx² = Σy</div><div>aΣx + bΣx² + cΣx³ = Σxy</div><div>aΣx² + bΣx³ + cΣx⁴ = Σx²y</div></div>
+      <p>These equations uniquely determine the three coefficients when the columns 1, x and x² are linearly independent (in particular, at least three distinct x-values). The implementation solves the equivalent least-squares problem using <strong>centered and scaled predictors</strong> for improved numerical stability.</p>
+      <h3 class="hw9-spaced">What does R² measure?</h3><div class="hw9-formula">R² = 1 − SSE/SST, &nbsp; SST = Σ(yᵢ − ȳ)²</div><p>For ordinary least squares <strong>with an intercept</strong> and nonconstant Y, 0 ≤ R² ≤ 1 on the training dataset. It quantifies the fraction of sample variation in Y accounted for by the fitted curve, not evidence of causation or out-of-sample predictive accuracy.</p>
+      <div class="hw9-grid-two">
+        <article class="hw9-concept"><span class="hw9-overline">SIMPLE LINEAR MODEL</span><h3>One predictor</h3><div class="hw9-formula">ŷ = a + bx</div><div class="hw9-formula">R²<sub>linear</sub> = r(X,Y)²</div><p>This equality holds for ordinary least squares with an intercept, using the same sample and the ordinary Pearson correlation.</p></article>
+        <article class="hw9-concept"><span class="hw9-overline">QUADRATIC MODEL</span><h3>Two predictors: x and x²</h3><div class="hw9-formula">ŷ = a + bx + cx²</div><div class="hw9-formula">R²<sub>quadratic</sub> ≥ r(X,Y)²</div><p>The parabola can explain extra nonlinear variation. In general its R² is <strong>not</strong> the square of the raw Pearson correlation between X and Y.</p></article>
+      </div>
+      <div class="hw9-proof-note"><strong>When is equality possible?</strong> With an intercept and a full-rank quadratic design, R²<sub>quadratic</sub> = r² exactly when the fitted x² coefficient is zero, so the quadratic model adds no reduction in residual sum of squares. Under these assumptions, the quadratic fit collapses to the straight-line fit. If Y is constant, conventional centered R² and Pearson r are undefined.</div>
+    </div></section>
+
+    <section class="assignment-section" id="quadratic-input"><div class="section-heading"><span class="section-label">06 / EXERCISE 2 · INTERACTIVE DATA</span><h2>Fit a Parabola to Your Dataset</h2><p>Start with a teaching dataset or supply numerical (X,Y) pairs. The page computes the linear and quadratic least-squares fits on the same observations.</p></div><div class="assignment-panel">
+      <form id="hw9-reg-form" class="hw9-form">
+        <label>Example dataset<select class="hw9-input" id="hw9-preset"><option value="perfect">Perfect symmetric parabola (r = 0, R² = 1)</option><option value="noisy">Noisy quadratic relationship</option><option value="linear">Straight-line relationship (equality case)</option><option value="custom">Custom CSV</option></select></label>
+        <p id="hw9-preset-description" class="hw9-note"></p>
+        <label>Two-column numerical CSV (X,Y)<textarea id="hw9-csv" class="hw9-input hw9-editor" spellcheck="false" rows="9" required></textarea></label>
+        <p class="hw9-small">Include one header row, then between 4 and 500 pairs. At least three distinct X-values and nonconstant Y are required. The same observations are used for both fits; duplicated X-values are allowed if the overall design has full rank.</p>
+        <div class="hw9-actions"><button type="submit" class="hw9-button">Compute Quadratic Regression</button><button type="button" class="hw9-button hw9-secondary" id="hw9-download">Download CSV</button></div><p id="hw9-reg-status" class="hw9-status" role="status" aria-live="polite"></p>
+      </form>
+    </div></section>
+
+    <div id="hw9-reg-results" hidden>
+      <section class="assignment-section" id="reg-results"><div class="section-heading"><span class="section-label">07 / EXERCISE 2 · REGRESSION RESULTS</span><h2>One Dataset, Two Fits</h2><p>Compare the straight-line model and the parabola visually and numerically. A better in-sample fit does not automatically generalize better to unseen data.</p></div><div class="assignment-panel">
+        <div class="hw9-stat-grid" id="hw9-reg-stats"></div><div class="hw9-grid-two"><div class="hw9-model"><span class="hw9-overline">LINEAR REGRESSION</span><div id="hw9-linear-eq" class="hw9-formula"></div><p id="hw9-linear-sse"></p></div><div class="hw9-model"><span class="hw9-overline">QUADRATIC REGRESSION</span><div id="hw9-quadratic-eq" class="hw9-formula"></div><p id="hw9-quadratic-sse"></p></div></div>
+        <div class="hw9-legend"><span><i class="hw9-dot hw9-dot-pts"></i> Observations</span><span><i class="hw9-dot hw9-dot-linear"></i> Linear fit</span><span><i class="hw9-dot hw9-dot-quad"></i> Quadratic fit</span></div>
+        <div id="hw9-reg-plot" class="hw9-plot" role="img" aria-label="Scatterplot comparing linear and quadratic fitted models"></div>
+        <p id="hw9-reg-comment" class="hw9-result-note"></p>
+        <h3 class="hw9-spaced">Predictions and Residuals</h3><p>The quadratic model minimizes the sum of squared vertical residuals. Below are the first 12 observations and their fitted values.</p><div class="hw9-table-wrap"><table class="hw9-table"><thead><tr><th>Observation</th><th>X</th><th>Y</th><th>Linear ŷ</th><th>Quadratic ŷ</th><th>Quadratic residual</th></tr></thead><tbody id="hw9-reg-rows"></tbody></table></div><p id="hw9-reg-rows-note" class="hw9-small"></p>
+      </div></section>
+      <section class="assignment-section" id="reg-verification"><div class="section-heading"><span class="section-label">08 / EXERCISE 2 · R² IDENTITY</span><h2>When Does Quadratic R² Equal Pearson r²?</h2><p>The numerical identity in the simple linear case is a special property of least squares with one predictor and an intercept.</p></div><div class="assignment-panel"><div class="hw9-stat-grid" id="hw9-verify"></div><p id="hw9-verify-statement" class="hw9-result-note"></p>
+        <h3 class="hw9-spaced">Proof using nested least-squares spaces</h3>
+        <p>Let <strong>uᵢ</strong> be the residual from regressing xᵢ² on 1 and xᵢ. Then u is orthogonal to the intercept and to x. Adding u as a third regressor is equivalent to adding x².</p><div class="hw9-formula">SSE<sub>linear</sub> − SSE<sub>quadratic</sub> = [Σuᵢ(yᵢ − ŷ<sub>lin,i</sub>)]² / Σuᵢ² ≥ 0</div>
+        <p>Dividing by SST &gt; 0 shows R²<sub>quadratic</sub> ≥ R²<sub>linear</sub> = r². Equality holds if and only if the residualized quadratic term is orthogonal to the linear-model residuals, equivalently the fitted coefficient c = 0 under full rank.</p>
+        <p><strong>Counterexample:</strong> for x = −3,−2,−1,0,1,2,3 and y=x², symmetry gives Σxy=Σx³=0, so r=0 and the linear fit has R²=0; the parabola y=x² fits exactly, so R²<sub>quadratic</sub>=1. A nonlinear relationship can be strong even when Pearson's r is zero.</p>
+        <p class="hw9-small">For any ordinary least-squares model with an intercept and nonconstant response, R² also equals corr(Y, Ŷ)². This is the correlation with the <em>fitted response</em>, not necessarily corr(X,Y)². Without an intercept or outside the training sample, these identities and bounds need not hold.</p>
+      </div></section>
+    </div>
+
+    <section class="assignment-section" id="discussion"><div class="section-heading"><span class="section-label">09 / CONCLUSIONS &amp; SOURCES</span><h2>What Do These Experiments Establish?</h2></div><div class="assignment-panel"><p><strong>Poisson process:</strong> a path consists of exponentially distributed independent gaps, and each fixed-index arrival epoch follows the corresponding Erlang distribution. Repeated simulations illustrate these theoretical statements, but a close histogram alone is not a proof.</p><p><strong>Quadratic regression:</strong> adding x² never worsens the training least-squares error when fitting the same data with an intercept. The equality R² = r² is guaranteed for simple linear regression but not for a general quadratic fit. Flexible models can overfit, so predictive performance should be assessed on separate data if prediction is the goal.</p><p><strong>Cybersecurity context:</strong> Poisson processes can serve as simplified models for random event arrivals, while nonlinear regression may capture curved patterns in monitoring data. Real logs may violate independence, stationarity and distributional assumptions; model validation remains essential.</p>
+      <p class="hw9-small"><strong>Further reading:</strong> <a href="https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/1f25a3930276f573b7be8cce5243f885_MITRES_6_012S18_L22AS.pdf" target="_blank" rel="noopener">MIT OpenCourseWare — Poisson processes and Erlang arrivals</a> · <a href="https://online.stat.psu.edu/stat501/Lesson01" target="_blank" rel="noopener">Penn State STAT 501 — Regression</a> · <a href="https://online.stat.psu.edu/stat462/node/98/" target="_blank" rel="noopener">Penn State STAT 462 — R² cautions</a>.</p>
+    </div></section>
+
+  </div></main>
+  <footer class="footer"><div class="container footer-content"><p>&copy; 2026 Giuseppe Sciarrone · Student ID 2116081</p><p>Statistics | Sapienza University of Rome</p></div></footer>
+  <script src="hw9.js"></script>
+</body>
+</html>
