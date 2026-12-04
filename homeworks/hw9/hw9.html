@@ -11,7 +11,7 @@
 </head>
 <body>
   <nav class="navbar"><div class="container nav-content"><a class="nav-logo" href="../../index.html"><span class="logo-icon">S.</span><span>Statistics</span></a><div class="nav-links"><a href="../../index.html">Home</a><a href="../../index.html#homeworks">Homeworks</a></div></div></nav>
-  <header class="assignment-header"><div class="container"><a href="../../index.html#homeworks" class="back-link">&larr; Back to Homeworks</a><span class="assignment-label">HOMEWORK 09 · STOCHASTIC PROCESSES &amp; REGRESSION</span><h1>Poisson Arrivals &amp; Quadratic Regression</h1><p class="assignment-subtitle">Exponential Waiting Times · Erlang Arrivals · Least Squares · R² vs Pearson r²</p><p class="assignment-description">Simulate a Poisson counting process and compare empirical waiting-time distributions with theory. Then fit a parabola to bivariate data and investigate when its coefficient of determination matches squared Pearson correlation.</p></div></header>
+  <header class="assignment-header"><div class="container"><a href="../../index.html#homeworks" class="back-link">&larr; Back to Homeworks</a><span class="assignment-label">HOMEWORK 09 · STOCHASTIC PROCESSES &amp; REGRESSION</span><h1>Poisson Arrivals &amp; Quadratic Regression</h1><p class="assignment-subtitle">Exponential Waiting Times · Erlang Arrivals · Least Squares · R² vs Pearson r² · Cauchy–Schwarz</p><p class="assignment-description">Simulate a Poisson counting process and compare empirical waiting-time distributions with theory. Then fit a parabola to bivariate data and investigate when its coefficient of determination matches squared Pearson correlation.</p></div></header>
   <main class="assignment-main"><div class="container">
 
     <section class="assignment-section" id="overview"><div class="section-heading"><span class="section-label">01 / THE TWO EXPERIMENTS</span><h2>One Process, Two Statistical Questions</h2><p>Both exercises use simulation and mathematical reasoning to connect data with theoretical models.</p></div><div class="assignment-panel"><div class="hw9-grid-two">
@@ -91,7 +91,64 @@
       </div></section>
     </div>
 
-    <section class="assignment-section" id="discussion"><div class="section-heading"><span class="section-label">09 / CONCLUSIONS &amp; SOURCES</span><h2>What Do These Experiments Establish?</h2></div><div class="assignment-panel"><p><strong>Poisson process:</strong> a path consists of exponentially distributed independent gaps, and each fixed-index arrival epoch follows the corresponding Erlang distribution. Repeated simulations illustrate these theoretical statements, but a close histogram alone is not a proof.</p><p><strong>Quadratic regression:</strong> adding x² never worsens the training least-squares error when fitting the same data with an intercept. The equality R² = r² is guaranteed for simple linear regression but not for a general quadratic fit. Flexible models can overfit, so predictive performance should be assessed on separate data if prediction is the goal.</p><p><strong>Cybersecurity context:</strong> Poisson processes can serve as simplified models for random event arrivals, while nonlinear regression may capture curved patterns in monitoring data. Real logs may violate independence, stationarity and distributional assumptions; model validation remains essential.</p>
+    <!-- EXERCISE 1.B: Cauchy–Schwarz proof (included in Homework 9) -->
+    <section class="assignment-section" id="cauchy-schwarz">
+      <div class="section-heading">
+        <span class="section-label">08.B / ADDITIONAL EXERCISE 1.B · FORMAL PROOF</span>
+        <h2>Cauchy–Schwarz Inequality and Pearson's r</h2>
+        <p>Prove the Euclidean inequality, explain why the correlation coefficient is always between −1 and 1, and explore Hölder's generalization.</p>
+      </div>
+      <div class="assignment-panel">
+        <div class="hw9-concept">
+          <span class="hw9-overline">THEOREM · CAUCHY–SCHWARZ</span>
+          <p>For any two vectors <strong>x, y ∈ ℝ<sup>n</sup></strong>, their Euclidean dot product and norms satisfy:</p>
+          <div class="hw9-formula hw9-large-formula">|x · y| ≤ ||x|| ||y||</div>
+          <p>Here <em>x · y = Σxᵢyᵢ</em>, while <em>||x|| = √(Σxᵢ²)</em>.</p>
+        </div>
+
+        <h3 class="hw9-spaced">Proof from a non-negative squared norm</h3>
+        <ol class="hw9-proof-steps">
+          <li>If <strong>y = 0</strong>, both sides equal zero, so the inequality holds. Otherwise, <strong>||y||² &gt; 0</strong>.</li>
+          <li>For every real <em>t</em>, a squared norm cannot be negative:
+            <div class="hw9-formula">0 ≤ ||x − ty||² = ||x||² − 2t(x · y) + t²||y||²</div>
+          </li>
+          <li>Choose the minimizing value of the quadratic expression:
+            <div class="hw9-formula">t = (x · y) / ||y||²</div>
+          </li>
+          <li>Substitute and rearrange, using <strong>||y||² &gt; 0</strong>:
+            <div class="hw9-formula">0 ≤ ||x||² − (x · y)² / ||y||²</div>
+            <div class="hw9-formula">(x · y)² ≤ ||x||²||y||²</div>
+          </li>
+          <li>Taking square roots of non-negative quantities gives the desired result:
+            <div class="hw9-formula hw9-large-formula">|x · y| ≤ ||x|| ||y||. &nbsp; ∎</div>
+          </li>
+        </ol>
+        <p><strong>Equality case.</strong> Equality holds precisely when x and y are linearly dependent, including the case of a zero vector.</p>
+
+        <h3 class="hw9-spaced">Application: why −1 ≤ r ≤ 1</h3>
+        <p>For paired sample observations, define their centered vectors:</p>
+        <div class="hw9-formula">u = (x₁ − x̄, …, xₙ − x̄), &nbsp; v = (y₁ − ȳ, …, yₙ − ȳ)</div>
+        <p>Recall the Pearson sample correlation, where <strong>S<sub>xy</sub> = u · v</strong>, <strong>S<sub>xx</sub> = ||u||²</strong> and <strong>S<sub>yy</sub> = ||v||²</strong>:</p>
+        <div class="hw9-formula">r = S<sub>xy</sub>/√(S<sub>xx</sub>S<sub>yy</sub>) = (u · v)/(||u|| ||v||)</div>
+        <p>Assuming both variables are nonconstant, the denominator is positive. Cauchy–Schwarz immediately implies:</p>
+        <div class="hw9-formula hw9-large-formula">|r| ≤ 1 &nbsp; ⇒ &nbsp; −1 ≤ r ≤ 1</div>
+        <p><strong>Interpretation.</strong> If |r| = 1, the centered vectors are linearly dependent, so all observations lie exactly on an affine straight line with nonzero slope. The slope sign determines whether r = +1 or r = −1. If r = 0, there is no sample <em>linear</em> correlation, but nonlinear dependence can remain.</p>
+        <div class="hw9-proof-note"><strong>Connection to Exercise 2:</strong> the symmetric parabola Y = X² in the regression simulator has r = 0 and quadratic R² = 1. This does not contradict Cauchy–Schwarz: the inequality bounds <em>linear correlation</em>, not the strength of every nonlinear relationship.</div>
+
+        <details class="hw9-optional-proof">
+          <summary>Optional extension — Hölder's inequality (with proof)</summary>
+          <div class="hw9-optional-inner">
+            <p>For real vectors x, y and exponents <em>p, q &gt; 1</em> such that <em>1/p + 1/q = 1</em>, Hölder's inequality states:</p>
+            <div class="hw9-formula">Σ|xᵢyᵢ| ≤ (Σ|xᵢ|<sup>p</sup>)<sup>1/p</sup> (Σ|yᵢ|<sup>q</sup>)<sup>1/q</sup></div>
+            <p><strong>Proof.</strong> Set <em>A = (Σ|xᵢ|<sup>p</sup>)<sup>1/p</sup></em> and <em>B = (Σ|yᵢ|<sup>q</sup>)<sup>1/q</sup></em>. If A or B is zero, the result is immediate. Otherwise, Young's inequality applied to each normalized pair gives:</p>
+            <div class="hw9-formula">(|xᵢ|/A)(|yᵢ|/B) ≤ |xᵢ|<sup>p</sup>/(pA<sup>p</sup>) + |yᵢ|<sup>q</sup>/(qB<sup>q</sup>)</div>
+            <p>Summing over i yields a right-hand side equal to <em>1/p + 1/q = 1</em>. Multiplying by AB proves Hölder. Setting <strong>p = q = 2</strong> gives the Cauchy–Schwarz inequality. ∎</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="assignment-section" id="discussion"><div class="section-heading"><span class="section-label">09 / CONCLUSIONS &amp; SOURCES</span><h2>What Do These Experiments Establish?</h2></div><div class="assignment-panel"><p><strong>Poisson process:</strong> a path consists of exponentially distributed independent gaps, and each fixed-index arrival epoch follows the corresponding Erlang distribution. Repeated simulations illustrate these theoretical statements, but a close histogram alone is not a proof.</p><p><strong>Cauchy–Schwarz:</strong> the inequality establishes |r| ≤ 1 for nonconstant variables. It does not imply that r² captures every nonlinear relationship.</p><p><strong>Quadratic regression:</strong> adding x² never worsens the training least-squares error when fitting the same data with an intercept. The equality R² = r² is guaranteed for simple linear regression but not for a general quadratic fit. Flexible models can overfit, so predictive performance should be assessed on separate data if prediction is the goal.</p><p><strong>Cybersecurity context:</strong> Poisson processes can serve as simplified models for random event arrivals, while nonlinear regression may capture curved patterns in monitoring data. Real logs may violate independence, stationarity and distributional assumptions; model validation remains essential.</p>
       <p class="hw9-small"><strong>Further reading:</strong> <a href="https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/1f25a3930276f573b7be8cce5243f885_MITRES_6_012S18_L22AS.pdf" target="_blank" rel="noopener">MIT OpenCourseWare — Poisson processes and Erlang arrivals</a> · <a href="https://online.stat.psu.edu/stat501/Lesson01" target="_blank" rel="noopener">Penn State STAT 501 — Regression</a> · <a href="https://online.stat.psu.edu/stat462/node/98/" target="_blank" rel="noopener">Penn State STAT 462 — R² cautions</a>.</p>
     </div></section>
 

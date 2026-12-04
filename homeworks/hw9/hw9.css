@@ -38,3 +38,13 @@
 @media(max-width:760px){.hw9-grid-two{grid-template-columns:1fr}.hw9-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.assignment-panel{padding:22px}}
 @media(max-width:510px){.hw9-input-grid,.hw9-stat-grid{grid-template-columns:1fr}.hw9-button{width:100%}.hw9-formula{padding:12px 8px}}
 @media(prefers-reduced-motion:reduce){.hw9-button{transition:none}.hw9-plot svg .hw9-svg-line,.hw9-plot svg .hw9-hist-bar,.hw9-plot svg .hw9-point{animation:none;stroke-dashoffset:0}}
+
+/* Exercise 1.B — mathematical proof (Homework 9) */
+.hw9-proof-steps{padding-left:1.55rem;display:grid;gap:12px;line-height:1.75;color:#263d5a;margin:15px 0 20px}
+.hw9-proof-steps li{padding-left:5px}
+.hw9-optional-proof{margin-top:24px;border:1px solid #cfe0f8;border-radius:12px;background:#f4f8ff;overflow:hidden}
+.hw9-optional-proof summary{cursor:pointer;padding:18px 20px;color:#183b72;font-weight:800;line-height:1.5}
+.hw9-optional-proof summary:hover{background:#e8f2ff}
+.hw9-optional-proof summary:focus-visible{outline:3px solid #74d7eb;outline-offset:-3px}
+.hw9-optional-inner{padding:0 20px 20px;line-height:1.8}
+.hw9-optional-inner p{margin:12px 0}
